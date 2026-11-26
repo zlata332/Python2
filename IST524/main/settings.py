@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     'finance',
     'user',
     'captcha',
+    'parser_app',
 ]
 
 MIDDLEWARE = [

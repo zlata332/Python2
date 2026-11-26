@@ -11,6 +11,7 @@ urlpatterns = [
     path('', include('finance.urls')),
     path('', include('user.urls')),
     path('captcha/', include('captcha.urls')),
+    path('', include('parser_app.urls')),
 ]
 
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

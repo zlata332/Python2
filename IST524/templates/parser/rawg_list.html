@@ -1,0 +1,39 @@
+
+{% include 'layouts/header.html' %}
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'css/rawg.css' %}">
+
+<div class="container mt-5 mb-5">
+    <h1 class="text-center mb-4">RAWG Games</h1>
+
+    <div class="row">
+        {% for game in rawg %}
+            <div class="col-md-4 col-lg-3 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <img
+                        src="{{ game.image }}"
+                        class="card-img-top"
+                        alt="{{ game.title }}"
+                        style="height: 200px; object-fit: cover;"
+                    >
+
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            {{ game.title }}
+                        </h5>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12 text-center">
+                <h4>Игры пока не добавлены</h4>
+                <a href="{% url 'rawg_form' %}" class="btn btn-primary mt-3">
+                    Начать парсинг
+                </a>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% include 'layouts/footer.html' %}
