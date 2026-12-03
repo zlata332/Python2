@@ -3,7 +3,15 @@ from django.shortcuts import render
 from django.views import generic
 from django.http import HttpResponse
 from . import models, forms
-
+from django.views.generic import (
+    ListView,
+    DetailView,
+    TemplateView,
+    CreateView,
+    UpdateView,
+    DeleteView,
+    FormView
+)
 
 class RawgListView(generic.ListView):
     template_name = 'parser/rawg_list.html'
